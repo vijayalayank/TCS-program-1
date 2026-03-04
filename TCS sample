@@ -1,0 +1,33 @@
+def check_pal(N):
+    if N>=0 and N<=9:
+        return True
+    original = abs(N)
+    reverse = 0
+    while(N>0):
+        reverse = N%10 + (10*reverse)
+        N//=10
+    if(reverse == original):
+        return True
+    
+    return False
+        
+def check_rep(N):
+    n_str = str(N)
+    n_set = set(n_str)
+    
+    if len(n_str) == len(n_set):
+        return True
+    return False
+
+L=int(input())
+R=int(input())
+arr=[]
+
+for i in range(L,R+1):
+    if(i%7==0 and i%5!=0 and not check_pal(i) and check_rep(i)):
+        arr.append(i)
+if not arr:
+    print("-1")
+else:
+    print(arr)
+        
